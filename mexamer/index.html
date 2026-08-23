@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MEXAMER Partners · Mountain Market Intelligence — Vail × Aspen</title>
+<style>
+  :root{
+    --paper:#f4f0e6; --card:#fdfcf9; --card2:#f7f3e9;
+    --ink:#1c1a15; --ink2:#5a5546; --muted:#8b8574;
+    --hair:#e4ddcc; --line:#cfc7b2;
+    --spruce:#1d5138; --bronze:#8a6d2f; --bronze2:#b09248;
+    --s1:#157a4a; --s2:#2e6bad; --s3:#c0532a;
+    --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b;
+    --grid:#eae4d4; --baseline:#cfc7b2;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{background:var(--paper);color:var(--ink);
+    font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+  .mast{padding:26px 0 0;border-bottom:3px double var(--line);position:relative}
+  .mastrow{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .wordmark .over{font-size:10.5px;letter-spacing:.34em;color:var(--bronze);font-weight:700;text-transform:uppercase;margin-bottom:4px}
+  .wordmark h1{font-size:30px;line-height:1;letter-spacing:.02em;font-weight:600;color:var(--spruce)}
+  .wordmark h1 small{font-size:15px;color:var(--ink2);letter-spacing:.06em;font-weight:400;font-style:italic}
+  .liveblock{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:2px}
+  .wx{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--hair);
+      border-radius:999px;padding:5px 12px;font-size:12px;color:var(--ink2)}
+  .wx b{color:var(--ink);font-weight:700}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+  .dot.snap{background:var(--warn)}
+  .ridge{display:block;width:100%;height:34px;margin-top:12px}
+  nav.tabs{display:flex;gap:26px;overflow-x:auto;padding:0;border-bottom:1px solid var(--line);margin-bottom:24px;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{appearance:none;border:none;background:none;color:var(--muted);font:650 12.5px/1 inherit;letter-spacing:.12em;
+       text-transform:uppercase;padding:15px 2px 13px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+  .tab:hover{color:var(--ink2)}
+  .tab.on{color:var(--spruce);border-bottom-color:var(--bronze)}
+  section.view{display:none}
+  section.view.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:14px}
+  .g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+  .g23{grid-template-columns:2fr 1fr}.g32{grid-template-columns:1fr 2fr}
+  @media(max-width:960px){.g5,.g4{grid-template-columns:repeat(2,1fr)}.g3,.g23,.g32{grid-template-columns:1fr}}
+  @media(max-width:560px){.g5,.g4,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--hair);border-radius:6px;padding:16px 18px;min-width:0;
+        box-shadow:0 1px 2px rgba(60,50,20,.04)}
+  .card.pad0{padding:0;overflow:hidden}
+  .card.click{cursor:pointer;transition:border-color .12s}
+  .card.click:hover{border-color:var(--bronze2)}
+  .card h3{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;
+           margin-bottom:9px;display:flex;align-items:center;gap:8px}
+  .card h3 .right{margin-left:auto}
+  .stat .v{font-size:23px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .stat .d{font-size:12px;margin-top:3px;color:var(--ink2)}
+  .up{color:#0e6e2e}.dn{color:#b03434}
+  .sect{margin:28px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .sect h2{font-size:19px;font-weight:600;color:var(--spruce);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+  .sect .sub{font-size:12.5px;color:var(--muted)}
+  .rule{height:1px;background:var(--hair);flex:1;align-self:center}
+  .t{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:750;letter-spacing:.07em;
+     padding:2px 7px;border-radius:3px;vertical-align:2px;text-transform:uppercase}
+  .t.m{background:#e2ecdf;color:#1d6032}
+  .t.e{background:#f3e6d4;color:#96622a}
+  .t.r{background:#e3eaf3;color:#33608c}
+  .t.demo{background:#efe7cf;color:#7c6420}
+  .t.live{background:#e2ecdf;color:#1d6032}
+  .src{cursor:pointer;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);color:var(--muted);
+       display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;background:var(--card)}
+  .src:hover{color:var(--spruce);border-color:var(--bronze)}
+  .chipbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+        font:600 12px/1 inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .chip:hover{border-color:var(--bronze)}
+  .chip.on{background:var(--spruce);color:#f6f3ea;border-color:var(--spruce)}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+       font:650 12.5px/1 inherit;padding:9px 14px;border-radius:5px;cursor:pointer}
+  .btn:hover{border-color:var(--bronze)}
+  .btn.pri{background:var(--spruce);border-color:var(--spruce);color:#f6f3ea}
+  .drill{font-size:11px;color:var(--bronze);font-weight:700;letter-spacing:.05em}
+  table.dt{width:100%;border-collapse:collapse;font-size:13px}
+  .dt th{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;
+         text-align:left;padding:9px 12px;border-bottom:2px solid var(--line);background:var(--card2)}
+  .dt td{padding:9px 12px;border-bottom:1px solid var(--hair);color:var(--ink2);vertical-align:middle}
+  .dt td b{color:var(--ink);font-weight:700}
+  .dt tr:last-child td{border-bottom:none}
+  .dt tr.rowh{cursor:pointer}
+  .dt tr.rowh:hover td{background:#faf7ee}
+  .num{font-variant-numeric:tabular-nums}
+  .dt tfoot td{border-top:2px solid var(--line);background:var(--card2);font-weight:700;color:var(--ink)}
+  .alert{display:flex;gap:12px;padding:13px 15px;border:1px solid var(--hair);border-left:3px solid var(--line);
+         border-radius:5px;background:var(--card);cursor:pointer;align-items:flex-start}
+  .alert:hover{border-color:var(--bronze2)}
+  .alert + .alert{margin-top:9px}
+  .alert.crit{border-left-color:var(--crit)}.alert.warn{border-left-color:var(--warn)}
+  .alert.ser{border-left-color:var(--serious)}.alert.info{border-left-color:var(--s2)}.alert.good{border-left-color:var(--good)}
+  .alert .at{font-weight:700;color:var(--ink);font-size:13.5px}
+  .alert .ab{font-size:12.5px;color:var(--ink2);margin-top:2px}
+  .alert .al{font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;margin-top:5px;color:var(--muted)}
+  .chart{position:relative}
+  .chart svg{display:block;width:100%;height:auto}
+  .gridline{stroke:var(--grid);stroke-width:1}
+  .axisline{stroke:var(--baseline);stroke-width:1}
+  .ticktxt{fill:var(--muted);font-size:10.5px}
+  .dlab{fill:var(--ink2);font-size:11px;font-weight:650}
+  .dlab.strong{fill:var(--ink)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:2px 0 10px;font-size:12px;color:var(--ink2)}
+  .legend .sw{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:-1px}
+  .tt{position:fixed;z-index:60;pointer-events:none;background:#fffdf6;border:1px solid var(--line);border-radius:6px;
+      padding:8px 11px;font-size:12px;color:var(--ink2);box-shadow:0 6px 20px rgba(60,50,20,.18);display:none;max-width:270px}
+  .tt b{color:var(--ink)}
+  #layer{display:none}
+  #layer.on{display:block;animation:fade .18s ease}
+  .layerhead{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+  .back{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
+        padding:8px 16px;font:650 12.5px/1 inherit;color:var(--spruce);cursor:pointer}
+  .back:hover{border-color:var(--bronze)}
+  .crumb{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .layerttl{font-size:24px;color:var(--spruce);font-weight:600}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .kv .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kv .x{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;margin-top:2px}
+  .prose{font-size:13.5px;color:var(--ink2);max-width:74ch}
+  .prose b{color:var(--ink)}
+  .prose p{margin:8px 0}
+  blockquote{border-left:3px solid var(--bronze2);padding:6px 16px;margin:12px 0;font-style:italic;
+             color:var(--ink2);font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:14.5px}
+  .uw label{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-weight:650;margin:12px 0 4px}
+  .uw label:first-child{margin-top:0}
+  .uw label output{color:var(--ink);font-weight:750;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--spruce);height:22px}
+  .verdict{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:5px;font-weight:700;font-size:13px;
+           border:1px solid var(--line);background:var(--card)}
+  .sens{border-collapse:collapse;width:100%;font-size:12px}
+  .sens th{font-size:10px;color:var(--muted);font-weight:700;padding:6px;letter-spacing:.05em}
+  .sens td{border:2px solid var(--card);text-align:center;padding:9px 4px;font-weight:700;cursor:pointer;
+           font-variant-numeric:tabular-nums;border-radius:3px}
+  .sens td:hover{outline:2px solid var(--bronze)}
+  .foot{margin-top:38px;padding-top:16px;border-top:3px double var(--line);color:var(--muted);font-size:11.5px;line-height:1.7}
+  .foot b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="mastrow">
+      <div class="wordmark">
+        <div class="over">Private &amp; Confidential · Partners Edition</div>
+        <h1 class="serif">MEXAMER Partners &nbsp;<small>Mountain Market Intelligence — Vail × Aspen</small></h1>
+      </div>
+      <div class="liveblock">
+        <span class="wx"><span class="dot snap" id="wxVailDot"></span>Vail <b id="wxVailT">—</b><span id="wxVailC"></span></span>
+        <span class="wx"><span class="dot snap" id="wxAspenDot"></span>Aspen <b id="wxAspenT">—</b><span id="wxAspenC"></span></span>
+        <span class="wx">❄ <b id="cdDays">—</b>&nbsp;days to est. opening</span>
+      </div>
+    </div>
+    <svg class="ridge" viewBox="0 0 1140 34" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 L60,24 120,28 200,14 260,22 330,8 390,18 450,6 520,16 580,3 650,14 720,7 790,19 860,11 930,22 1000,15 1070,26 1140,20 L1140,34 0,34 Z" fill="var(--spruce)" opacity="0.10"/>
+      <path d="M0,30 L60,24 120,28 200,14 260,22 330,8 390,18 450,6 520,16 580,3 650,14 720,7 790,19 860,11 930,22 1000,15 1070,26 1140,20" fill="none" stroke="var(--spruce)" stroke-width="1.4" opacity="0.55"/>
+    </svg>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-v="over">Overview</button>
+    <button class="tab" data-v="fund">Fund &amp; Partners</button>
+    <button class="tab" data-v="proj">Projects</button>
+    <button class="tab" data-v="uw">Underwriting</button>
+    <button class="tab" data-v="mkt">Markets</button>
+    <button class="tab" data-v="mtn">Mountain &amp; Macro</button>
+  </nav>
+
+  <div id="views">
+  <section class="view on" id="v-over">
+    <div class="grid g5">
+      <div class="card stat click" data-d="kpi-fund"><h3>Fund II committed <span class="t demo right">demo</span></h3>
+        <div class="v">$28.5M</div><div class="d">14 partners · 70% called · <span class="drill">open →</span></div></div>
+      <div class="card stat click" data-d="kpi-irr"><h3>Net IRR vs target <span class="t demo right">demo</span></h3>
+        <div class="v">18.4% <span style="font-size:13px;color:var(--muted)">/ 16.0%</span></div><div class="d">TVPI 1.31× · DPI 0.42× · <span class="drill">open →</span></div></div>
+      <div class="card stat click" data-d="mkt-h1"><h3>Aspen mkt H1 '26 <span class="t m right">measured</span></h3>
+        <div class="v dn">−39%</div><div class="d">$977.3M · 99 sales · <span class="drill">open →</span></div></div>
+      <div class="card stat click" data-d="src-lumber"><h3>Lumber / mbf <span class="t m right">measured</span></h3>
+        <div class="v">$591.50</div><div class="d dn">−1.6% d/d · 15% under 52-wk high</div></div>
+      <div class="card stat click" data-d="src-mtn"><h3>Vail Resorts · MTN <span class="t m right">measured</span></h3>
+        <div class="v">$148.99</div><div class="d">CY26 capex $234–239M · <span class="drill">open →</span></div></div>
+    </div>
+
+    <div class="sect"><h2>Memoranda</h2><div class="rule"></div><span class="sub">click any memo — status is always word + mark, never color alone</span></div>
+    <div class="grid g23">
+      <div id="memoList"></div>
+      <div class="card">
+        <h3>The synthesis loop</h3>
+        <div style="font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:9px">
+          <div><b style="color:var(--spruce)">I · The Ledger</b> — BuilderTrend + banking: budget vs executed, delay cascade. <span class="t demo">demo feed</span></div>
+          <div style="color:var(--line);text-align:center">· · ·</div>
+          <div><b style="color:var(--spruce)">II · The Scout</b> — brokerage reports, resort filings, permits, materials, snow. <span class="t m">live research</span></div>
+          <div style="color:var(--line);text-align:center">· · ·</div>
+          <div><b style="color:var(--spruce)">III · The Strategist</b> — cash forecasts, underwriting, land timing → <b style="color:var(--bronze)">partner memoranda</b></div>
+        </div>
+        <div style="border-top:1px solid var(--hair);margin:12px 0 10px"></div>
+        <h3>Season</h3>
+        <div style="font-size:12.5px;color:var(--ink2)">2026-27 opening dates announced late Sept. Working date <b>Nov 13</b> <span class="t e">est</span> · last season: Vail Nov 14, Beaver Creek Nov 26 <span class="t m">measured</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-fund">
+    <div class="grid g4">
+      <div class="card stat"><h3>Called capital <span class="t demo right">demo</span></h3><div class="v">$19.95M</div><div class="d">70% of $28.5M · call IV pending</div></div>
+      <div class="card stat"><h3>Distributed</h3><div class="v">$8.38M</div><div class="d">DPI 0.42× · two distributions</div></div>
+      <div class="card stat"><h3>Partners' NAV</h3><div class="v">$17.76M</div><div class="d">RVPI 0.89× · marked Q2-26</div></div>
+      <div class="card stat"><h3>Net IRR</h3><div class="v up">18.4%</div><div class="d">vs 16.0% underwritten target</div></div>
+    </div>
+    <div class="sect"><h2>Capital account — Fund II</h2><div class="rule"></div><span class="sub">cumulative, quarterly · hover for values · <span class="t demo">demo</span></span></div>
+    <div class="card">
+      <div class="legend">
+        <span><span class="sw" style="background:var(--s1)"></span>Called</span>
+        <span><span class="sw" style="background:var(--s2)"></span>Distributed</span>
+        <span><span class="sw" style="background:var(--s3)"></span>Partners' NAV</span>
+      </div>
+      <div class="chart" id="fundChart"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div>
+        <div class="sect" style="margin-top:8px"><h2>Partner register</h2><div class="rule"></div><span class="sub">click a partner · <span class="t demo">demo names</span></span></div>
+        <div class="card pad0" style="max-height:430px;overflow:auto"><table class="dt" id="lpTable"></table></div>
+      </div>
+      <div>
+        <div class="sect" style="margin-top:8px"><h2>Capital calls</h2><div class="rule"></div><span class="sub">click for notice detail</span></div>
+        <div class="card pad0"><table class="dt" id="callTable"></table></div>
+        <div class="card" style="margin-top:14px">
+          <h3>Fund I · 2021 vintage · realized <span class="t demo right">demo</span></h3>
+          <div style="font-size:13px;color:var(--ink2)">$9.2M committed · fully returned · <b style="color:var(--ink)">net IRR 19.6%</b> · TVPI 1.52× · two projects (Willow Creek, Bear Paw) — see IRR vs underwriting below.</div>
+        </div>
+      </div>
+    </div>
+    <div class="sect"><h2>IRR — underwritten vs. delivered</h2><div class="rule"></div><span class="sub">every deal, both funds · click a bar pair for the deal card · <span class="t demo">demo</span></span></div>
+    <div class="card">
+      <div class="legend">
+        <span><span class="sw" style="background:var(--s1)"></span>Underwritten</span>
+        <span><span class="sw" style="background:var(--s2)"></span>Delivered / current mark</span>
+      </div>
+      <div class="chart" id="irrChart"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Bear Paw's −2.8 pt miss (framing overrun, 2023 lumber spike) is why the Underwriting tab carries a materials sensitivity grid.</div>
+    </div>
+  </section>
+
+  <section class="view" id="v-proj">
+    <div class="sect"><h2>Active projects — budget vs. executed</h2><div class="rule"></div><span class="sub"><span class="t demo">demo</span> · mirrors BuilderTrend once connected · click a project</span></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="legend">
+        <span><span class="sw" style="background:var(--s1)"></span>Budgeted</span>
+        <span><span class="sw" style="background:var(--s2)"></span>Executed to date</span>
+      </div>
+      <div class="chart" id="buildChart"></div>
+    </div>
+    <div class="grid g3" id="projCards"></div>
+    <div class="sect"><h2>Committed payments · next 60 days</h2><div class="rule"></div><span class="sub"><span class="t demo">demo</span> — PO/schedule sync</span></div>
+    <div class="card pad0">
+      <table class="dt">
+        <thead><tr><th>Week</th><th>Payee / package</th><th>Project</th><th class="num">Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Aug 10</td><td><b>Alpine Concrete — foundation final</b></td><td>East Vail Chalet</td><td class="num">$182,000</td><td><span class="t m">approved</span></td></tr>
+          <tr><td>Aug 17</td><td><b>Roaring Fork Steel — structural pkg 2</b></td><td>Ridge House</td><td class="num">$348,500</td><td><span class="t m">approved</span></td></tr>
+          <tr><td>Aug 24</td><td><b>Summit Glazing — curtain wall deposit</b></td><td>Ridge House</td><td class="num">$296,000</td><td><span class="t demo">pending</span></td></tr>
+          <tr><td>Sep 7</td><td><b>Timberline Framing — mobilization</b></td><td>West End Victorian</td><td class="num">$164,000</td><td><span class="t demo">pending</span></td></tr>
+          <tr><td>Sep 21</td><td><b>Vail Valley Mechanical — rough-in</b></td><td>East Vail Chalet</td><td class="num">$121,500</td><td><span class="t demo">pending</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="v-uw">
+    <div class="sect"><h2>Deal underwriting — new project pro-forma</h2><div class="rule"></div><span class="sub">set the assumptions, read the returns, test the sensitivities · fund hurdle 16% net</span></div>
+    <div class="grid g32">
+      <div class="card uw">
+        <h3>Assumptions <span class="right"><button class="btn" id="uwReset" style="padding:5px 10px;font-size:11px">Reset</button></span></h3>
+        <label>Land cost <output id="oLand">$4.75M</output></label>
+        <input type="range" id="uLand" min="1.5" max="12" value="4.75" step="0.25">
+        <label>Buildable area <output id="oSqft">6,800 sqft</output></label>
+        <input type="range" id="uSqft" min="2000" max="15000" value="6800" step="200">
+        <label>Hard cost / sqft <output id="oHard">$1,150</output></label>
+        <input type="range" id="uHard" min="700" max="1800" value="1150" step="25">
+        <label>Soft cost (% of hard) <output id="oSoft">14%</output></label>
+        <input type="range" id="uSoft" min="8" max="22" value="14" step="1">
+        <label>Contingency <output id="oCont">7.5%</output></label>
+        <input type="range" id="uCont" min="3" max="15" value="7.5" step="0.5">
+        <label>Construction debt (LTC) <output id="oLtc">55% @ 9.5%</output></label>
+        <input type="range" id="uLtc" min="0" max="75" value="55" step="5">
+        <label>Months to complete &amp; sell <output id="oMon">22</output></label>
+        <input type="range" id="uMon" min="12" max="36" value="22" step="1">
+        <label>Exit price / sqft <output id="oExit">$2,850</output></label>
+        <input type="range" id="uExit" min="1200" max="6000" value="2850" step="50">
+        <div style="font-size:11.5px;color:var(--muted);margin-top:10px">Benchmarks: hard cost Aspen $800–1,500 <span class="t m">measured</span> · exit — East Vail ~$1.4k <span class="t e">est</span> · Vail Village ~$3.2k <span class="t e">est</span> · Red Mountain record $4,820 <span class="t m">measured</span>. Selling cost 5.5% fixed.</div>
+      </div>
+      <div>
+        <div class="grid g3">
+          <div class="card stat"><h3>Total cost</h3><div class="v" id="uwTDC">—</div><div class="d" id="uwTDCd">—</div></div>
+          <div class="card stat"><h3>Net profit</h3><div class="v" id="uwProfit">—</div><div class="d" id="uwProfitd">—</div></div>
+          <div class="card stat"><h3>Peak equity</h3><div class="v" id="uwEq">—</div><div class="d" id="uwEqd">—</div></div>
+        </div>
+        <div class="grid g3" style="margin-top:12px">
+          <div class="card stat"><h3>Equity multiple</h3><div class="v" id="uwMult">—</div><div class="d">on peak equity</div></div>
+          <div class="card stat"><h3>Deal IRR</h3><div class="v" id="uwIRR">—</div><div class="d" id="uwIRRd">—</div></div>
+          <div class="card" style="display:flex;align-items:center"><div class="verdict" id="uwVerdict" style="width:100%"><span>—</span><span>set assumptions</span></div></div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3>Sensitivity — deal IRR · exit $/sqft × hard cost <span class="right" style="font-size:10px;letter-spacing:0;text-transform:none;color:var(--muted)">click a cell to apply that scenario</span></h3>
+          <div style="overflow-x:auto"><table class="sens" id="sensGrid"></table></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px">Shading: single-hue scale, darker = higher IRR; ✦ marks cells at or above the 16% fund hurdle. Numbers always printed — shading is never the only signal.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Model notes — transparent math</h3>
+      <div class="prose" style="font-size:12.5px">Hard cost = area × $/sqft · soft = % of hard · contingency on hard+soft · financing interest ≈ LTC × cost × 9.5% × term × 60% average draw · revenue = area × exit $/sqft, less 5.5% selling costs · equity = cost − debt · multiple = (equity + profit) ÷ equity · IRR = multiple^(12/months) − 1, annualized. A screening model — the full model per deal lives in the deal workbook once a candidate passes. <span class="t demo">screening tool</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-mkt">
+    <div class="grid g4">
+      <div class="card stat"><h3>H1-26 dollar sales <button class="src right" data-d="mkt-h1">i</button></h3><div class="v dn">$977.3M</div><div class="d">−39% vs H1-25 <span class="t m">measured</span></div></div>
+      <div class="card stat"><h3>H1-26 unit sales</h3><div class="v dn">99</div><div class="d">−34% · inventory 316 (−6%)</div></div>
+      <div class="card stat"><h3>$10M+ share of dollars</h3><div class="v">79%</div><div class="d">$768.5M · 31 trades (−42%) <span class="t m">measured</span></div></div>
+      <div class="card stat"><h3>Vail median $/sqft <button class="src right" data-d="src-vail">i</button></h3><div class="v">$1,492</div><div class="d up">+32.4% YoY · Feb-26 <span class="t m">measured</span></div></div>
+    </div>
+    <blockquote>"Not a distressed market — a recalibration between buyer expectations and seller pricing. Owners simply do not have to sell; buyers are more deliberate, negotiating harder." — Estin Report, H1-2026 commentary <span class="t m">measured</span></blockquote>
+    <div class="sect"><h2>Micro-markets</h2><div class="rule"></div><span class="sub">every zone clicks through to comps &amp; drivers · town aggregates <span class="t m">measured</span>, zone ranges <span class="t e">estimate</span> until the data pipeline lands</span></div>
+    <div class="chipbar">
+      <button class="chip on" data-f="all">All zones</button>
+      <button class="chip" data-f="aspen">Aspen</button>
+      <button class="chip" data-f="vail">Vail</button>
+      <span style="flex:1"></span>
+      <button class="chip on" data-view="cards">Cards</button>
+      <button class="chip" data-view="table">Table</button>
+    </div>
+    <div id="zoneCards" class="grid g4"></div>
+    <div id="zoneTable" class="card pad0" style="display:none"></div>
+    <div class="card" style="margin-top:14px">
+      <h3>Representative $/sqft by sub-zone · midpoints, direct-labeled</h3>
+      <div class="chart" id="zoneChart"></div>
+    </div>
+    <div class="sect"><h2>How this gets real — what to connect, in order</h2><div class="rule"></div></div>
+    <div class="grid g3">
+      <div class="card"><h3>1 · Free, this month <span class="t live right">$0</span></h3>
+        <div style="font-size:12.5px;color:var(--ink2)"><b style="color:var(--ink)">Estin / Elliman monthly PDFs → Drive inbox</b> (auto-digested), Redfin &amp; Zillow research CSVs, Pitkin/Eagle assessor + permit scrapers. Turns town-level numbers monthly-fresh and adds sales lists.</div></div>
+      <div class="card"><h3>2 · One phone call <span class="t e right">~$50–300/mo</span></h3>
+        <div style="font-size:12.5px;color:var(--ink2)"><b style="color:var(--ink)">MLS feed via your broker</b> — Aspen Glenwood MLS + Vail Multi List (RESO). This is the unlock: zone medians, absorption, days-on-market go <span class="t m">measured</span>, per neighborhood, weekly.</div></div>
+      <div class="card"><h3>3 · When land program scales <span class="t e right">$500+/mo</span></h3>
+        <div style="font-size:12.5px;color:var(--ink2)"><b style="color:var(--ink)">ATTOM / CoreLogic parcel history</b> — deed transfers, off-market signals, owner tenure across target zones.</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-mtn">
+    <div class="sect"><h2>Resort capital — the value-impact radar</h2><div class="rule"></div><span class="sub">who is pouring money into the mountain, and which parcels feel it · click any row</span></div>
+    <div class="grid g32">
+      <div class="card">
+        <h3>Vail Resorts (NYSE: MTN) capex <button class="src right" data-d="src-mtn">i</button> <span class="t m">measured</span></h3>
+        <div class="chart" id="capexChart"></div>
+      </div>
+      <div class="card">
+        <h3>MTN · quote at build <span class="t m right">measured</span></h3>
+        <div class="stat"><div class="v">$148.99 <span class="dn" style="font-size:13px">−0.16%</span></div>
+        <div class="d">52-wk 118.51–165.50 · mkt cap $5.31B</div></div>
+        <div style="border-top:1px solid var(--hair);margin:11px 0"></div>
+        <h3>Pass economics · thru Dec 5 '25</h3>
+        <div style="font-size:13px;color:var(--ink2)">Units <b class="dn">−2%</b> · dollars <b class="up">+3%</b> — yield over volume <span class="t m">measured</span>. Epic 26-27 at record price; 18–24 "Next Gen" −20% <span class="t r">reported</span>.</div>
+      </div>
+    </div>
+    <div class="card pad0" style="margin-top:14px"><table class="dt"><thead><tr><th>Project</th><th>Sponsor</th><th>Status</th><th>Value-impact radius</th></tr></thead><tbody id="radarRows"></tbody></table></div>
+    <div class="sect"><h2>Materials — monthly cadence</h2><div class="rule"></div><span class="sub">reviewed monthly, not doom-scrolled daily</span></div>
+    <div class="grid g23">
+      <div class="card">
+        <h3>Lumber futures · $/mbf <button class="src right" data-d="src-lumber">i</button> <span class="t m">measured · live at build</span></h3>
+        <div class="chart" id="lumberChart"></div>
+        <div style="font-size:12.5px;color:var(--ink2);margin-top:6px">15% below the 52-week high, just over the 200-day average — a fair lock window for the Ridge House framing package. Sensitivity lives in the Underwriting grid.</div>
+      </div>
+      <div class="card">
+        <h3>August review checklist</h3>
+        <table class="dt" style="margin:0 -18px;width:calc(100% + 36px)"><tbody>
+          <tr><td><b>Lumber</b></td><td class="num">$591.50</td><td><span class="t m">✓ live · FMP</span></td></tr>
+          <tr><td><b>Structural steel PPI</b></td><td class="num">—</td><td><span class="t demo">FRED · pipeline</span></td></tr>
+          <tr><td><b>Flat glass PPI</b></td><td class="num">—</td><td><span class="t demo">FRED · pipeline</span></td></tr>
+          <tr><td><b>30-yr mortgage</b></td><td class="num">—</td><td><span class="t demo">FRED · pipeline</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="sect"><h2>Climate — build windows &amp; demand</h2><div class="rule"></div><span class="sub">live Open-Meteo when reachable; the badge tells the truth</span></div>
+    <div class="grid g2" id="climCards"></div>
+    <div class="card" style="margin-top:14px"><h3>Why climate is underwriting, not decoration</h3>
+      <div class="prose" style="font-size:12.5px">The H1-26 slowdown's named drivers include the <b>2025-26 snow drought</b> <span class="t m">measured</span>. Snowpack (SNOTEL Vail Mtn #842 · Independence Pass #589) feeds two things: <b>construction windows</b> (pour/excavation cutoffs before hard freeze, typically mid-Oct at 8,000 ft <span class="t e">est</span>) and <b>demand context</b> for listing timing.</div></div>
+  </section>
+  </div>
+
+  <section id="layer">
+    <div class="layerhead">
+      <button class="back" id="layerBack">← Back</button>
+      <div><div class="crumb" id="layerCrumb">DETAIL</div><div class="layerttl serif" id="layerTtl"></div></div>
+    </div>
+    <div id="layerBody"></div>
+  </section>
+
+  <div class="foot" id="pagefoot"></div>
+  <div class="tt" id="tt"></div>
+</div>
+<script>
+"use strict";
+const $=(s,el)=>(el||document).querySelector(s), $$=(s,el)=>Array.from((el||document).querySelectorAll(s));
+const fM=v=>"$"+(v/1e6).toFixed(2)+"M", fP=v=>(v*100).toFixed(1)+"%";
+const tt=$("#tt");
+function showTT(h,x,y){tt.innerHTML=h;tt.style.display="block";const w=tt.offsetWidth,ht=tt.offsetHeight;
+  tt.style.left=Math.min(x+14,innerWidth-w-10)+"px";tt.style.top=Math.max(8,y-ht-12)+"px";}
+function hideTT(){tt.style.display="none";}
+function showTab(v){closeLayer();
+  $$(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  $$("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.v);});
+function openLayer(crumb,title,html){$("#views").style.display="none";
+  $("#layerCrumb").textContent=crumb;$("#layerTtl").textContent=title;$("#layerBody").innerHTML=html;
+  $("#layer").classList.add("on");scrollTo({top:0,behavior:"smooth"});}
+function closeLayer(){$("#layer").classList.remove("on");$("#views").style.display="";}
+$("#layerBack").addEventListener("click",closeLayer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLayer();});
+
+const LPS=[["Calloway Family Trust",4.00,"Founding · Class A","2024"],["Whitmore Family Office",3.50,"Founding · Class A","2024"],
+["Harlan & Dee Bennett",2.75,"Class A","2024"],["Ridgeline Holdings LLC",2.50,"Class A","2024"],
+["M. & P. Ashford Trust",2.25,"Class A","2024"],["Crestone Partners",2.00,"Class A","2024"],
+["The Delaney Revocable Trust",2.00,"Class A","2024"],["S. Kowalski",1.75,"Class B","2024"],
+["Birchwood Family LP",1.60,"Class B","2025"],["E. & J. Marsh",1.50,"Class B","2024"],
+["Alpental Trust",1.40,"Class B","2025"],["R. Gutierrez",1.25,"Class B","2024"],
+["Fairway Nine LLC",1.00,"Class B","2025"],["General Partner",1.00,"GP commitment","2024"]];
+const CALLS=[["I","Mar 2024","30%",8.55,"Funded 14 / 14","Fund I bridge-out · Ridge House land + predevelopment"],
+["II","Nov 2024","20%",5.70,"Funded 14 / 14","Ridge House vertical start · West End acquisition"],
+["III","Jun 2025","20%",5.70,"Funded 14 / 14","East Vail Chalet construction · Ridge House framing"],
+["IV","Planned Oct 2026","15%",4.28,"Notice pending","East Vail land parcel + Ridge House completion package"]];
+const DEALS=[
+{n:"Willow Creek Chalet",f:"Fund I",uw:17.0,act:22.1,st:"Realized 2023",eq:"$3.1M equity · 1.74× · sold $11.9M",
+ note:"Lot bought in the 2020 dip; exit into the 2022-23 run. Entry timing beat execution — the fund's best marker for land-cycle discipline."},
+{n:"Bear Paw Lodge",f:"Fund I",uw:18.0,act:15.2,st:"Realized 2024",eq:"$3.4M equity · 1.38×",
+ note:"Framing overran through the 2023 lumber spike plus a four-month weather delay. The miss that put a materials sensitivity grid into every underwriting."},
+{n:"Golf Course Lot 12",f:"Fund II",uw:16.0,act:19.0,st:"Marked · under contract",eq:"$2.2M equity",
+ note:"Vail Golf Course infill. Buyer pre-empted near list; closing scheduled Q4-26."},
+{n:"Ridge House",f:"Fund II",uw:21.0,act:18.9,st:"Current mark · framing",eq:"$7.4M equity committed",
+ note:"Red Mountain spec, $21.5M budget, $23.5M target exit. Mark trimmed for the H1-26 recalibration (market −39% measured) — still clears the hurdle with room."},
+{n:"West End Victorian",f:"Fund II",uw:17.5,act:17.5,st:"Current mark · foundation",eq:"$3.9M equity",
+ note:"Historic-district rebuild; review adds schedule risk, priced in at underwriting. On plan."},
+{n:"East Vail Chalet",f:"Fund II",uw:16.5,act:17.8,st:"Current mark · mech rough-in",eq:"$3.2M equity",
+ note:"Completion May-27. The adjacent parcel ($4.75M list, demo) is Call IV's land target — underwrite it in the Underwriting tab."}];
+
+function kv(pairs){return '<div class="kv">'+pairs.map(p=>'<div><div class="k">'+p[0]+'</div><div class="x">'+p[1]+'</div></div>').join("")+'</div>';}
+const D={
+"kpi-fund":()=>["FUND & PARTNERS","MEXAMER Partners II LP",
+ kv([["Vintage","2024"],["Committed","$28.5M"],["Called","70% · $19.95M"],["Partners","14"],["Distributed","$8.38M"],["NAV","$17.76M"]])+
+ '<div class="prose"><p><b>Structure:</b> friends-and-family vehicle; GP commitment $1.0M. Calls I–III funded 14/14 on time. Call IV (15%, $4.28M) planned Oct-2026 for the East Vail land parcel and Ridge House completion.</p><p><b>Reporting cadence:</b> quarterly capital statements; distributions to date Dec-2024 ($3.20M) and Jul-2025 ($5.18M). Everything on this page is <span class="t demo">demo</span> until the fund ledger connects (spreadsheet or admin feed — a one-time import).</p></div>'],
+"kpi-irr":()=>["PERFORMANCE","Net IRR 18.4% vs 16.0% underwritten",
+ kv([["Net IRR","18.4%"],["Target","16.0%"],["TVPI","1.31×"],["DPI","0.42×"],["RVPI","0.89×"]])+
+ '<div class="prose"><p><b>What the marks rest on:</b> two realized Fund I exits (22.1% and 15.2%) and four Fund II positions marked quarterly. Ridge House carries the largest mark sensitivity — a ±5% move in exit price moves fund net IRR roughly ∓1.1 pts <span class="t demo">demo model</span>.</p><p><b>Discipline:</b> the IRR-vs-underwritten chart on the Fund tab is the accountability ledger — every projection we made, against what was delivered.</p></div>'],
+"mkt-h1":()=>["MARKETS","Aspen / Snowmass — H1 2026, measured",
+ kv([["Dollar sales","$977.3M · −39%"],["Unit sales","99 · −34%"],["Inventory","316 · −6%"],["$10M+ dollars","$768.5M · −35%"],["$10M+ trades","31 · −42%"],["$20M+ trades","12 vs 16"]])+
+ '<div class="prose"><p>Slowest first half since 2020-21 — <b>while 79% of every dollar traded was a $10M+ ticket</b>. The top end thinned but did not reprice broadly; inventory actually fell 6%.</p><blockquote>"Not a distressed market — a recalibration between buyer expectations and seller pricing."</blockquote><p><b>Named drivers:</b> snow drought and a poor ski season, Middle-East conflict, tariff concerns, energy costs, seller anchoring. <span class="t m">measured — Estin Report June-26 snapshot</span></p><p><b>Fund read:</b> patient exits, sharper entry underwriting; drought year strengthens the case for the climate feed in every listing-timing decision.</p></div>'],
+"src-vail":()=>["MARKETS","Vail town-wide — Feb 2026, measured",
+ kv([["Median sale","$2.25M · +36.9%"],["Median $/sqft","$1,492 · +32.4%"],["Active listings","103 · +5.1%"],["Days on market","94 · +95.8%"],["Months supply","5.9"],["Closed / mo","14 · −30%"]])+
+ '<div class="prose"><p>Price strength with slowing velocity — appreciation holding while deals take twice as long. Sub-zone splits (Village vs Lionshead vs East Vail) need the MLS feed; the Slifer Smith &amp; Frampton monthly PDF is walled in a viewer — it becomes an ingestion target, not a copy-paste job.</p></div>'],
+"src-mtn":()=>["RESORT INTEL","Vail Resorts (NYSE: MTN) — measured",
+ kv([["Quote (Aug 4)","$148.99 · −0.16%"],["Market cap","$5.31B"],["52-week","118.51–165.50"],["FY25 capex","$235.2M"],["FY25 FCF","$319.7M"],["CY26 plan","$234–239M"]])+
+ '<div class="prose"><p><b>CY2026 capital plan</b> (Dec-10-25 release): Vail lodge renovation, <b>West Lionshead "fourth base village" planning</b>, Beaver Creek Spruce Saddle remodel, Park City gondola, Whistler quad. FY26 guidance: Resort EBITDA $842–898M.</p><p><b>Why the fund watches it:</b> resort capex is the strongest external $/sqft catalyst in these markets. Tracking costs $0 — SEC EDGAR plus the press wire.</p></div>'],
+"src-lumber":()=>["MATERIALS","Lumber futures — measured",
+ kv([["Now","$591.50 / mbf"],["Day","−1.6%"],["52-wk range","$496–$692"],["50-day avg","$619.56"],["200-day avg","$582.75"]])+
+ '<div class="prose"><p>15% below the 52-week high and just above the 200-day average — a fair lock window for the Ridge House framing package. Bear Paw\'s 2023 miss (−2.8 pts vs underwriting) traces to exactly this variable; the Underwriting grid prices it before commitment now.</p></div>']};
+
+const MEMOS=[
+{k:"warn",m:"⚠",cls:"WARNING · CASH & CALLS · DEMO INPUTS",t:"Call IV timing against Ridge House completion cash",
+ b:"A 45-day framing slip would take the projected floor to $1.62M vs the $1.50M reserve threshold. Issue the Call IV notice by Sep 15 and the cushion is restored to $416k.",
+ d:'<div class="prose"><p><b>What:</b> stress-run of the treasury model with Ridge House framing +45 days.</p><p><b>Why:</b> the slip stacks two sub payouts against the Summit Glazing deposit and adds ~$171k carry, compressing the floor to $120k of air.</p><p><b>Recommendation:</b> issue Capital Call IV notice by <b>Sep 15</b> (10-business-day funding window) — cushion restored to $416k. Alternative: slide the glazing deposit two weeks.</p></div>'},
+{k:"ser",m:"◆",cls:"SERIOUS · MARKETS · MEASURED",t:"H1-26 recalibration: −39% dollars — re-test Ridge House exit before fall listing",
+ b:"$977.3M H1 volume (−39%), $20M+ trades 12 vs 16. Buyers deliberate, sellers anchored. A −5% exit still clears a 24% deal margin.",
+ d:'<div class="prose"><p><b>What:</b> Estin June-26 snapshot confirms the slowest H1 since 2020-21 — but 79% of dollars still traded above $10M and inventory fell 6%.</p><p><b>Recommendation:</b> run the price-sensitivity pass before the fall window: at −5% exit ($22.3M) margin holds ~24%; at −10% it thins to ~20% and the listing waits for season. Grid is one click away in Underwriting.</p></div>'},
+{k:"info",m:"ℹ",cls:"NOTICE · RESORT INTEL · MEASURED",t:"West Lionshead 'fourth base village' named in MTN's CY26 plan",
+ b:"$234–239M plan; Lionshead & West Vail parcels sit in the uplift radius. Watch Town of Vail entitlement agendas.",
+ d:'<div class="prose"><p><b>What:</b> MTN\'s Dec-10-25 release names planning for a fourth base village at West Lionshead plus a Vail lodge renovation inside a $234–239M CY26 plan.</p><p><b>Fund angle:</b> new base infrastructure is the strongest known external $/sqft catalyst class. Lionshead zone range (est $2,000–3,200) would re-rate on entitlement progress — the permit scraper watches the town agendas for $0.</p></div>'},
+{k:"good",m:"✓",cls:"FAVORABLE · MATERIALS · MEASURED",t:"Lumber 15% below the 52-week high — lock window for framing",
+ b:"$591.50/mbf vs $692 high; 200-day avg $582.75. Pricing the Ridge House package this month is favorable vs spring.",
+ d:'<div class="prose"><p><b>What:</b> live quote $591.50/mbf, −1.6% on the day. A reversion to the 52-week high adds ~$47k to the framing package (demo pro-forma).</p><p><b>Recommendation:</b> price and lock this month; revisit at the September materials review.</p></div>'}];
+$("#memoList").innerHTML=MEMOS.map((m,i)=>'<div class="alert '+m.k+'" data-d="memo-'+i+'"><div style="font-size:15px;margin-top:1px">'+m.m+'</div><div><div class="at">'+m.t+'</div><div class="ab">'+m.b+'</div><div class="al">'+m.cls+'</div></div></div>').join("");
+MEMOS.forEach((m,i)=>D["memo-"+i]=()=>["MEMORANDUM",m.t,m.d]);
+
+$("#lpTable").innerHTML='<thead><tr><th>Partner</th><th class="num">Commit</th><th class="num">%</th><th class="num">NAV</th></tr></thead><tbody>'+
+ LPS.map((l,i)=>{const nav=17.76*l[1]/28.5;return '<tr class="rowh" data-d="lp-'+i+'"><td><b>'+l[0]+'</b><br><span style="font-size:11px;color:var(--muted)">'+l[2]+'</span></td><td class="num">$'+l[1].toFixed(2)+'M</td><td class="num">'+(l[1]/28.5*100).toFixed(1)+'%</td><td class="num">$'+nav.toFixed(2)+'M</td></tr>';}).join("")+
+ '</tbody><tfoot><tr><td>Total · 14 partners</td><td class="num">$28.50M</td><td class="num">100%</td><td class="num">$17.76M</td></tr></tfoot>';
+LPS.forEach((l,i)=>{const sh=l[1]/28.5;
+ D["lp-"+i]=()=>["PARTNER ACCOUNT",l[0],
+  kv([["Commitment","$"+l[1].toFixed(2)+"M"],["Ownership",(sh*100).toFixed(1)+"%"],["Called · 70%","$"+(l[1]*.7).toFixed(2)+"M"],["Unfunded","$"+(l[1]*.3).toFixed(2)+"M"],["Distributed","$"+(8.38*sh).toFixed(2)+"M"],["NAV","$"+(17.76*sh).toFixed(2)+"M"]])+
+  '<div class="prose"><p><b>Class:</b> '+l[2]+' · admitted '+l[3]+' · <span class="t demo">demo register</span></p><p><b>Call record:</b> I Mar-24 $'+(l[1]*.30).toFixed(2)+'M ✓ · II Nov-24 $'+(l[1]*.20).toFixed(2)+'M ✓ · III Jun-25 $'+(l[1]*.20).toFixed(2)+'M ✓ · IV (planned Oct-26) $'+(l[1]*.15).toFixed(2)+'M — notice pending.</p><p><b>Distributions:</b> Dec-24 $'+(3.20*sh).toFixed(2)+'M · Jul-25 $'+(5.18*sh).toFixed(2)+'M.</p><p><b>Performance to partner:</b> TVPI 1.31× · net IRR 18.4% (fund-level; per-partner varies by admission date).</p></div>'];});
+$("#callTable").innerHTML='<thead><tr><th>Call</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>'+
+ CALLS.map((c,i)=>'<tr class="rowh" data-d="call-'+i+'"><td><b>'+c[0]+'</b> · '+c[2]+'</td><td>'+c[1]+'</td><td class="num">$'+c[3].toFixed(2)+'M</td><td><span class="t '+(i<3?"m":"demo")+'">'+c[4]+'</span></td></tr>').join("")+'</tbody>';
+CALLS.forEach((c,i)=>D["call-"+i]=()=>["CAPITAL CALL","Call "+c[0]+" — "+c[1],
+ kv([["Amount","$"+c[3].toFixed(2)+"M"],["Share of commitments",c[2]],["Status",c[4]],["Funding window","10 business days"]])+
+ '<div class="prose"><p><b>Use of proceeds:</b> '+c[5]+'.</p><p>Pro-rata by commitment; notices modeled on the standard side-letter terms. <span class="t demo">demo</span></p></div>']);
+
+const ZONES=[
+{z:"Red Mountain",t:"aspen",lo:3800,hi:6500,note:"Trophy tier · the record ledger lives here",
+ comps:'<p><b>Real comps (measured/reported):</b></p><p>· <b>419 Willoughby Way — $108.0M</b> (2024): 22,405 sqft = <b>$4,820/sqft</b>, 11 bd/17 ba, 4.5 ac. First $100M+ residential sale in Colorado; off-market, cash. <span class="t m">measured — Aspen Times</span></p><p>· A <b>$77M</b> Aspen-area sale closed five days before it. <span class="t m">measured</span></p><p>· County-record <b>$72.5M</b> Red Mountain sale (2023). <span class="t r">reported</span></p><p>· Active: <b>$45M</b> turnkey contemporary listed 2026. <span class="t r">reported</span></p>'},
+{z:"Central Core",t:"aspen",lo:3200,hi:5500,note:"Penthouse premium · walk-to-gondola",comps:'<p>Estin top-tier trades $5,000–7,000+/sqft <span class="t m">measured</span>; Core penthouses set the ceiling. H1-26: buyers negotiating harder on remodel-grade stock.</p>'},
+{z:"West End",t:"aspen",lo:3000,hi:4500,note:"Historic core · music-tent walk",comps:'<p>Victorian parcels; historic-district review adds 3–6 months entitlement <span class="t e">est</span> — priced into the fund\'s West End rebuild at underwriting.</p>'},
+{z:"Smuggler / East",t:"aspen",lo:2400,hi:3400,note:"Relative value inside Aspen",comps:'<p>Feeder zone for value-add; watch permit velocity via the county scraper (pipeline).</p>'},
+{z:"Vail Village",t:"vail",lo:2400,hi:4000,note:"Core resort premium",comps:'<p>Town-wide median $1,492/sqft (+32.4%) <span class="t m">measured</span> — Village trades far above the blend; MLS feed splits it precisely.</p>'},
+{z:"Lionshead",t:"vail",lo:2000,hi:3200,note:"⚑ West Lionshead capex radius",comps:'<p><b>Catalyst:</b> MTN\'s CY26 plan names a <b>fourth base village at West Lionshead</b> <span class="t m">measured</span>. Entitlement progress at the Town of Vail is the re-rating trigger.</p>'},
+{z:"Golf Course",t:"vail",lo:1400,hi:2200,note:"Family/estate parcels",comps:'<p>Fund comp: <b>Golf Course Lot 12</b> under contract near list, marked 19.0% vs 16.0% underwritten <span class="t demo">demo</span>.</p>'},
+{z:"East Vail",t:"vail",lo:1100,hi:1700,note:"Entry to Vail proper · Call IV land target",comps:'<p>The $4.75M parcel targeted by Call IV sits here <span class="t demo">demo</span>. Underwrite it live: Underwriting tab, default assumptions.</p>'}];
+let zf="all",zv="cards";
+const zlist=()=>ZONES.filter(z=>zf==="all"||z.t===zf);
+ZONES.forEach((z,i)=>D["zone-"+i]=()=>["MICRO-MARKET · "+(z.t==="aspen"?"ASPEN":"VAIL"),z.z,
+ kv([["Range (est)","$"+z.lo.toLocaleString()+"–"+z.hi.toLocaleString()+"/sqft"],["Midpoint","$"+Math.round((z.lo+z.hi)/2).toLocaleString()],["Basis","bounded by measured town aggregates"]])+
+ '<div class="prose">'+z.comps+'<p style="margin-top:10px"><b>How this number firms up:</b> ① Estin/Elliman PDF ingestion (free, monthly) → ② MLS feed via your broker (RESO, ~$50–300/mo) → zone medians &amp; absorption go <span class="t m">measured</span> weekly.</p></div>']);
+function renderZones(){const list=zlist();
+ $("#zoneCards").style.display=zv==="cards"?"":"none";$("#zoneTable").style.display=zv==="table"?"":"none";
+ if(zv==="cards"){$("#zoneCards").innerHTML=list.map(z=>{const i=ZONES.indexOf(z);return '<div class="card click" data-d="zone-'+i+'"><h3>'+(z.t==="aspen"?"Aspen":"Vail")+' <span class="t e right">est</span></h3><div class="serif" style="font-weight:600;font-size:16px;color:var(--spruce)">'+z.z+'</div><div class="num" style="font-size:18px;font-weight:750;margin:3px 0">$'+z.lo.toLocaleString()+'–'+z.hi.toLocaleString()+'<span style="font-size:11px;color:var(--muted)"> /sqft</span></div><div style="font-size:12px;color:var(--ink2)">'+z.note+'</div><div class="drill" style="margin-top:6px">comps &amp; drivers →</div></div>';}).join("");}
+ else{$("#zoneTable").innerHTML='<table class="dt"><thead><tr><th>Zone</th><th>Town</th><th class="num">Range $/sqft</th><th class="num">Mid</th><th>Basis</th></tr></thead><tbody>'+
+  list.map(z=>{const i=ZONES.indexOf(z);return '<tr class="rowh" data-d="zone-'+i+'"><td><b>'+z.z+'</b></td><td>'+(z.t==="aspen"?"Aspen":"Vail")+'</td><td class="num">$'+z.lo.toLocaleString()+'–$'+z.hi.toLocaleString()+'</td><td class="num"><b>$'+Math.round((z.lo+z.hi)/2).toLocaleString()+'</b></td><td><span class="t e">est</span></td></tr>';}).join("")+
+  '<tr><td><b>Vail town-wide median</b></td><td>Vail</td><td class="num">—</td><td class="num"><b>$1,492</b></td><td><span class="t m">measured</span></td></tr></tbody></table>';}
+ drawZoneChart(list);}
+$$(".chip[data-f]").forEach(c=>c.onclick=()=>{zf=c.dataset.f;$$(".chip[data-f]").forEach(x=>x.classList.toggle("on",x===c));renderZones();});
+$$(".chip[data-view]").forEach(c=>c.onclick=()=>{zv=c.dataset.view;$$(".chip[data-view]").forEach(x=>x.classList.toggle("on",x===c));renderZones();});
+
+function grid(W,L,R,Y,vals,fmt){let g="";vals.forEach(v=>{g+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ticktxt" x="'+(L-8)+'" y="'+(Y(v)+3.5)+'" text-anchor="end">'+fmt(v)+'</text>';});return g;}
+const FQ={lab:["Q1-24","Q2-24","Q3-24","Q4-24","Q1-25","Q2-25","Q3-25","Q4-25","Q1-26"],
+ called:[8.55,8.55,8.55,14.25,14.25,19.95,19.95,19.95,19.95],
+ dist:[0,0,0,3.20,3.20,3.20,8.38,8.38,8.38],
+ nav:[8.2,8.6,9.1,11.9,12.6,16.4,16.9,17.4,17.76]};
+(function(){const W=760,H=260,L=44,R=14,T=12,B=28,n=9,mx=22;
+ const X=i=>L+(W-L-R)*i/(n-1),Y=v=>T+(H-T-B)*(1-v/mx);
+ const line=(a,c)=>'<path d="'+a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.2"/>';
+ let xt="";FQ.lab.forEach((l,i)=>{if(i%2===0)xt+='<text class="ticktxt" x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+l+'</text>';});
+ $("#fundChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" id="fundSvg">'+grid(W,L,R,Y,[5,10,15,20],v=>"$"+v+"M")+
+  '<line class="axisline" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>'+xt+
+  line(FQ.called,"var(--s1)")+line(FQ.dist,"var(--s2)")+line(FQ.nav,"var(--s3)")+
+  '<g id="fqh" style="display:none"><line id="fqhl" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>'+
+  '<circle id="fq1" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/><circle id="fq2" r="4" fill="var(--s2)" stroke="var(--card)" stroke-width="2"/><circle id="fq3" r="4" fill="var(--s3)" stroke="var(--card)" stroke-width="2"/></g>'+
+  '<rect id="fqcap" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/></svg>';
+ const svg=$("#fundSvg");
+ $("#fqcap").addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*(W/r.width);
+  const i=Math.max(0,Math.min(n-1,Math.round((sx-L)/((W-L-R)/(n-1)))));$("#fqh").style.display="";
+  $("#fqhl").setAttribute("x1",X(i));$("#fqhl").setAttribute("x2",X(i));
+  [["#fq1",FQ.called],["#fq2",FQ.dist],["#fq3",FQ.nav]].forEach(p=>{$(p[0]).setAttribute("cx",X(i));$(p[0]).setAttribute("cy",Y(p[1][i]));});
+  showTT("<b>"+FQ.lab[i]+"</b><br>Called <b>$"+FQ.called[i].toFixed(2)+"M</b> · Distributed <b>$"+FQ.dist[i].toFixed(2)+"M</b><br>NAV <b>$"+FQ.nav[i].toFixed(2)+"M</b>",e.clientX,e.clientY);});
+ $("#fqcap").addEventListener("mouseleave",()=>{$("#fqh").style.display="none";hideTT();});})();
+(function(){const W=760,H=270,L=40,R=10,T=26,B=44,mx=24,n=DEALS.length;
+ const gw=(W-L-R)/n,bw=Math.min(26,gw*0.28),Y=v=>T+(H-T-B)*(1-v/mx);
+ let s=grid(W,L,R,Y,[8,16,24],v=>v+"%");
+ s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(16)+'" y2="'+Y(16)+'" stroke="var(--bronze2)" stroke-width="1.4" stroke-dasharray="6 5"/><text x="'+(W-R)+'" y="'+(Y(16)-5)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--bronze)">hurdle 16%</text>';
+ DEALS.forEach((d,i)=>{const cx=L+gw*i+gw/2,dv=d.act-d.uw;
+  s+='<g class="irrg" data-i="'+i+'" style="cursor:pointer">'+
+   '<rect x="'+(cx-bw-2)+'" y="'+Y(d.uw)+'" width="'+bw+'" height="'+(Y(0)-Y(d.uw))+'" rx="3" fill="var(--s1)"/>'+
+   '<rect x="'+(cx+2)+'" y="'+Y(d.act)+'" width="'+bw+'" height="'+(Y(0)-Y(d.act))+'" rx="3" fill="var(--s2)"/>'+
+   '<text class="dlab strong" x="'+cx+'" y="'+(Y(Math.max(d.uw,d.act))-8)+'" text-anchor="middle">'+(dv>0?"+":"")+dv.toFixed(1)+'</text>'+
+   '<text class="ticktxt" x="'+cx+'" y="'+(H-26)+'" text-anchor="middle">'+d.n.split(" ")[0]+' '+(d.n.split(" ")[1]||"")+'</text>'+
+   '<text class="ticktxt" x="'+cx+'" y="'+(H-13)+'" text-anchor="middle" opacity="0.75">'+d.f+'</text></g>';});
+ $("#irrChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'"><line class="axisline" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>'+s+'</svg>';
+ $("#irrChart").addEventListener("click",e=>{const g=e.target.closest(".irrg");if(g)openD("deal-"+g.dataset.i);});
+ $("#irrChart").addEventListener("mousemove",e=>{const g=e.target.closest(".irrg");if(!g){hideTT();return;}
+  const d=DEALS[+g.dataset.i];showTT("<b>"+d.n+"</b> · "+d.f+"<br>Underwritten <b>"+d.uw.toFixed(1)+"%</b> → <b>"+d.act.toFixed(1)+"%</b><br><span style='color:var(--muted)'>"+d.st+" · click for deal card</span>",e.clientX,e.clientY);});
+ $("#irrChart").addEventListener("mouseleave",hideTT);})();
+DEALS.forEach((d,i)=>D["deal-"+i]=()=>["DEAL RECORD · "+d.f.toUpperCase(),d.n,
+ kv([["Underwritten IRR",d.uw.toFixed(1)+"%"],["Delivered / mark",d.act.toFixed(1)+"%"],["Variance",(d.act-d.uw>0?"+":"")+(d.act-d.uw).toFixed(1)+" pts"],["Status",d.st]])+
+ '<div class="prose"><p><b>Position:</b> '+d.eq+'. <span class="t demo">demo</span></p><p>'+d.note+'</p></div>']);
+const PROJ=[{n:"Ridge House · Red Mountain",town:"Aspen",b:21.5,x:9.8,phase:"Framing",di:3},
+ {n:"West End Victorian",town:"Aspen",b:9.8,x:2.4,phase:"Foundation",di:4},
+ {n:"East Vail Chalet",town:"Vail",b:7.2,x:4.9,phase:"Mech rough-in",di:5}];
+(function(){const W=760,rowH=62,T=6,L=6,mx=22,H=T+PROJ.length*rowH+6;
+ const XW=v=>(W-L-80)*v/mx;let s="";
+ PROJ.forEach((p,i)=>{const y=T+i*rowH;
+  s+='<text x="'+L+'" y="'+(y+13)+'" font-size="12.5" font-weight="700" fill="var(--ink)">'+p.n+' <tspan fill="var(--muted)" font-weight="600">· '+p.town+'</tspan></text>'+
+  '<rect class="bbar" data-i="'+i+'" data-k="Budgeted" data-v="'+p.b+'" x="'+L+'" y="'+(y+20)+'" width="'+XW(p.b)+'" height="11" rx="3" fill="var(--s1)"/>'+
+  '<text class="dlab" x="'+(L+XW(p.b)+8)+'" y="'+(y+29)+'">$'+p.b+'M</text>'+
+  '<rect class="bbar" data-i="'+i+'" data-k="Executed" data-v="'+p.x+'" x="'+L+'" y="'+(y+35)+'" width="'+XW(p.x)+'" height="11" rx="3" fill="var(--s2)"/>'+
+  '<text class="dlab" x="'+(L+XW(p.x)+8)+'" y="'+(y+44)+'">$'+p.x+'M · '+Math.round(p.x/p.b*100)+'%</text>';});
+ $("#buildChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg>';
+ $("#buildChart").addEventListener("mousemove",e=>{const b=e.target.closest(".bbar");if(!b){hideTT();return;}
+  const p=PROJ[+b.dataset.i];showTT("<b>"+p.n+"</b><br>"+b.dataset.k+": <b>$"+b.dataset.v+"M</b> · Phase: "+p.phase,e.clientX,e.clientY);});
+ $("#buildChart").addEventListener("mouseleave",hideTT);
+ $("#projCards").innerHTML=PROJ.map(p=>'<div class="card click" data-d="deal-'+p.di+'"><h3>'+p.town+' <span class="t demo right">demo</span></h3><div class="serif" style="font-weight:600;font-size:15.5px;color:var(--spruce)">'+p.n+'</div><div style="font-size:12.5px;color:var(--ink2);margin-top:3px">Budget <b class="num" style="color:var(--ink)">$'+p.b+'M</b> · Executed <b class="num" style="color:var(--ink)">$'+p.x+'M</b> ('+Math.round(p.x/p.b*100)+'%)<br>Phase: <b style="color:var(--ink)">'+p.phase+'</b></div><div class="drill" style="margin-top:6px">deal record →</div></div>').join("");})();
+(function(){const DDD=[["FY24",211.2,"actual"],["FY25",235.2,"actual"],["CY26",236.5,"plan"]];
+ const W=420,H=190,L=44,R=10,T=14,B=26,mx=260,Y=v=>T+(H-T-B)*(1-v/mx),gw=(W-L-R)/3,bw=52;
+ let s=grid(W,L,R,Y,[100,200],v=>"$"+v+"M");
+ DDD.forEach((d,i)=>{const x=L+gw*i+(gw-bw)/2;
+  s+='<rect x="'+x+'" y="'+Y(d[1])+'" width="'+bw+'" height="'+(Y(0)-Y(d[1]))+'" rx="3" fill="var(--s1)" '+(d[2]!=="actual"?'opacity="0.65"':"")+'/>'+
+  '<text class="dlab strong" x="'+(x+bw/2)+'" y="'+(Y(d[1])-7)+'" text-anchor="middle">$'+d[1]+'M</text>'+
+  '<text class="ticktxt" x="'+(x+bw/2)+'" y="'+(H-7)+'" text-anchor="middle">'+d[0]+(d[2]!=="actual"?" · plan":"")+'</text>';});
+ $("#capexChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'"><line class="axisline" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>'+s+'</svg>';})();
+function drawZoneChart(list){const W=760,H=240,L=44,R=12,T=12,B=50,mx=6000;
+ const gw=(W-L-R)/list.length,bw=Math.min(58,gw*0.6),Y=v=>T+(H-T-B)*(1-v/mx);
+ let s=grid(W,L,R,Y,[1500,3000,4500,6000],v=>"$"+(v/1000)+"k");
+ list.forEach((z,i)=>{const mid=(z.lo+z.hi)/2,x=L+gw*i+(gw-bw)/2,zi=ZONES.indexOf(z);
+  s+='<rect class="zbar" data-i="'+zi+'" x="'+x.toFixed(1)+'" y="'+Y(mid).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(Y(0)-Y(mid)).toFixed(1)+'" rx="3" fill="var(--s1)" style="cursor:pointer"/>'+
+  '<text class="dlab strong" x="'+(x+bw/2).toFixed(1)+'" y="'+(Y(mid)-7).toFixed(1)+'" text-anchor="middle">$'+(Math.round(mid/50)*50/1000).toFixed(1)+'k</text>'+
+  '<text class="ticktxt" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-B+16)+'" text-anchor="middle">'+z.z.split(" ")[0]+'</text>'+
+  '<text class="ticktxt" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-B+29)+'" text-anchor="middle" opacity="0.75">'+(z.t==="aspen"?"Aspen":"Vail")+'</text>';});
+ $("#zoneChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'"><line class="axisline" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>'+s+'</svg>';
+ $("#zoneChart").onmousemove=e=>{const b=e.target.closest(".zbar");if(!b){hideTT();return;}
+  const z=ZONES[+b.dataset.i];showTT("<b>"+z.z+"</b><br>Range <b>$"+z.lo.toLocaleString()+"–$"+z.hi.toLocaleString()+"/sqft</b><br><span style='color:var(--muted)'>click for comps &amp; drivers</span>",e.clientX,e.clientY);};
+ $("#zoneChart").onmouseleave=hideTT;
+ $("#zoneChart").onclick=e=>{const b=e.target.closest(".zbar");if(b)openD("zone-"+b.dataset.i);};}
+renderZones();
+(function(){const W=720,H=118,L=30,R=30,y=62,min=450,mx=720,X=v=>L+(W-L-R)*(v-min)/(mx-min);
+ const marks=[[496,"52-wk low",-1,0],[582.75,"200-day",1,0],[591.5,"NOW $591.50",-1,1],[619.56,"50-day",1,0],[692,"52-wk high",-1,0]];
+ let s='<line x1="'+X(496)+'" x2="'+X(692)+'" y1="'+y+'" y2="'+y+'" stroke="var(--baseline)" stroke-width="6" stroke-linecap="round"/>'+
+ '<line x1="'+X(496)+'" x2="'+X(591.5)+'" y1="'+y+'" y2="'+y+'" stroke="var(--s1)" stroke-width="6" stroke-linecap="round" opacity="0.5"/>';
+ marks.forEach(m=>{const x=X(m[0]),up=m[2]<0;
+  s+='<line x1="'+x+'" x2="'+x+'" y1="'+(y-10)+'" y2="'+(y+10)+'" stroke="'+(m[3]?"var(--ink)":"var(--muted)")+'" stroke-width="'+(m[3]?2.5:1.5)+'"/>'+
+  '<text x="'+x+'" y="'+(up?y-18:y+26)+'" text-anchor="middle" font-size="'+(m[3]?12:10.5)+'" font-weight="'+(m[3]?800:600)+'" fill="'+(m[3]?"var(--ink)":"var(--muted)")+'">'+m[1]+'</text>'+
+  (m[3]?'<circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>':'<text x="'+x+'" y="'+(up?y-32:y+40)+'" text-anchor="middle" font-size="10.5" fill="var(--muted)">$'+m[0]+'</text>');});
+ $("#lumberChart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+s+'</svg>';})();
+const RADAR=[["West Lionshead “fourth base village”","Vail Resorts","Planning · CY26 plan","Lionshead · West Vail","m","Named in the $234–239M CY26 plan. New base villages are the strongest external $/sqft catalyst class. Watch: Town of Vail entitlements."],
+["Vail lodge renovation","Vail Resorts","CY26 plan","Vail Village core","m","Core village hospitality refresh inside the CY26 plan."],
+["Spruce Saddle remodel","Vail Resorts","CY26 plan","Beaver Creek (adjacent)","m","On-mountain dining remodel; adjacent-market monitor."],
+["Ullrhof rebuild — 600+ seats, all-electric","Aspen One","Opens winter 26-27","Snowmass base corridor","m","First fully-electric restaurant on the mountain; amenity value to the base corridor."],
+["Elk Camp six-pack + Cirque T-bar","Aspen One","Operational 25-26","Snowmass","m","First twin-lift season in ~20 years; part of the $80M program."],
+["Highlands master plan — Cloud Nine gondola","Aspen One","Master plan filed","Highlands corridor","m","Gondola to Cloud Nine + summer operations per the filed master plan."],
+["Coney Glade high-speed replacement","Aspen One","Announced","Snowmass mid-mountain","r","Headline-verified only; confirm before it feeds any valuation."]];
+$("#radarRows").innerHTML=RADAR.map((r,i)=>'<tr class="rowh" data-d="radar-'+i+'"><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+' <span class="t '+r[4]+'">'+(r[4]==="m"?"measured":"reported")+'</span></td><td>'+r[3]+'</td></tr>').join("");
+RADAR.forEach((r,i)=>D["radar-"+i]=()=>["VALUE-IMPACT RADAR",r[0],
+ kv([["Sponsor",r[1]],["Status",r[2]],["Radius",r[3]],["Confidence",r[4]==="m"?"Measured":"Reported"]])+'<div class="prose"><p>'+r[5]+'</p></div>']);
+
+const UW={land:4.75,sqft:6800,hard:1150,soft:14,cont:7.5,ltc:55,mon:22,exit:2850};
+function uwCalc(a){const hardC=a.sqft*a.hard,softC=hardC*a.soft/100,base=a.land*1e6+hardC+softC,
+ contC=(hardC+softC)*a.cont/100,cost=base+contC,debt=a.ltc/100*cost,
+ int_=debt*0.095*(a.mon/12)*0.6,TDC=cost+int_,rev=a.sqft*a.exit,net=rev*(1-0.055),
+ profit=net-TDC,eq=TDC-debt,mult=(eq+profit)/eq,irr=Math.pow(Math.max(mult,0.01),12/a.mon)-1;
+ return{TDC:TDC,rev:rev,profit:profit,eq:eq,mult:mult,irr:irr,margin:profit/net};}
+const SENS_C=[["#f0ece0","#1c1a15"],["#d8e6dd","#1c1a15"],["#aecfbb","#1c1a15"],["#7bb193","#1c1a15"],["#4e9370","#f6f3ea"],["#2a7a52","#f6f3ea"]];
+function sensCol(irr){const p=irr*100;return SENS_C[p<8?0:p<12?1:p<16?2:p<20?3:p<25?4:5];}
+function readUW(){return{land:+$("#uLand").value,sqft:+$("#uSqft").value,hard:+$("#uHard").value,
+ soft:+$("#uSoft").value,cont:+$("#uCont").value,ltc:+$("#uLtc").value,mon:+$("#uMon").value,exit:+$("#uExit").value};}
+function runUW(){const a=readUW();
+ $("#oLand").textContent="$"+a.land.toFixed(2)+"M";$("#oSqft").textContent=a.sqft.toLocaleString()+" sqft";
+ $("#oHard").textContent="$"+a.hard.toLocaleString();$("#oSoft").textContent=a.soft+"%";
+ $("#oCont").textContent=a.cont+"%";$("#oLtc").textContent=a.ltc+"% @ 9.5%";
+ $("#oMon").textContent=a.mon;$("#oExit").textContent="$"+a.exit.toLocaleString();
+ const r=uwCalc(a);
+ $("#uwTDC").textContent=fM(r.TDC);$("#uwTDCd").textContent="incl. financing · revenue "+fM(r.rev);
+ $("#uwProfit").textContent=fM(r.profit);$("#uwProfitd").textContent=(r.margin*100).toFixed(1)+"% margin on net revenue";
+ $("#uwProfit").className="v "+(r.profit>=0?"":"dn");
+ $("#uwEq").textContent=fM(r.eq);$("#uwEqd").textContent="debt "+fM(r.TDC-r.eq)+" @ "+a.ltc+"% LTC";
+ $("#uwMult").textContent=r.mult.toFixed(2)+"×";
+ $("#uwIRR").textContent=fP(r.irr);$("#uwIRRd").textContent="annualized · "+a.mon+" months";
+ const v=$("#uwVerdict"),ic=v.firstElementChild,tx=v.lastElementChild,p=r.irr*100;
+ if(p>=16){v.style.borderColor="rgba(12,163,12,.5)";ic.textContent="✓";tx.textContent="PASS — clears the 16% fund hurdle";}
+ else if(p>=12){v.style.borderColor="rgba(250,178,25,.6)";ic.textContent="⚠";tx.textContent="WATCH — below hurdle; sharpen basis or exit";}
+ else{v.style.borderColor="rgba(208,59,59,.55)";ic.textContent="⛔";tx.textContent="DECLINE — does not pencil at these assumptions";}
+ const ex=[-10,-5,0,5,10].map(p2=>Math.round(a.exit*(1+p2/100))),hd=[-10,-5,0,5,10].map(p2=>Math.round(a.hard*(1+p2/100)));
+ let h='<tr><th style="text-align:left">hard \\ exit</th>'+ex.map(e2=>'<th class="num">$'+e2.toLocaleString()+'</th>').join("")+'</tr>';
+ hd.forEach(hv=>{h+='<tr><th style="text-align:left" class="num">$'+hv.toLocaleString()+'</th>';
+  ex.forEach(ev=>{const aa=Object.assign({},a,{hard:hv,exit:ev}),rr=uwCalc(aa),c=sensCol(rr.irr),pp=rr.irr*100;
+   h+='<td data-h="'+hv+'" data-e="'+ev+'" style="background:'+c[0]+';color:'+c[1]+'">'+(pp>=16?"✦ ":"")+pp.toFixed(1)+'%</td>';});h+="</tr>";});
+ $("#sensGrid").innerHTML=h;}
+$$("#v-uw input[type=range]").forEach(i=>i.addEventListener("input",runUW));
+$("#sensGrid").addEventListener("click",e=>{const td=e.target.closest("td[data-h]");if(!td)return;
+ $("#uHard").value=+td.dataset.h;$("#uExit").value=+td.dataset.e;runUW();});
+$("#uwReset").addEventListener("click",()=>{$("#uLand").value=UW.land;$("#uSqft").value=UW.sqft;$("#uHard").value=UW.hard;
+ $("#uSoft").value=UW.soft;$("#uCont").value=UW.cont;$("#uLtc").value=UW.ltc;$("#uMon").value=UW.mon;$("#uExit").value=UW.exit;runUW();});
+runUW();
+
+function openD(key){const d=D[key];if(!d)return;const r=d();openLayer(r[0],r[1],r[2]);}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-d]");if(el)openD(el.dataset.d);});
+
+const TOWNS=[{k:"Vail",lat:39.6403,lon:-106.3742,elev:"8,150 ft base",tEl:"wxVailT",cEl:"wxVailC",dEl:"wxVailDot",snap:{t:74,c:"Clear (seasonal snapshot)",hi:[76,78,75],lo:[45,46,44]}},
+ {k:"Aspen",lat:39.1911,lon:-106.8175,elev:"7,908 ft",tEl:"wxAspenT",cEl:"wxAspenC",dEl:"wxAspenDot",snap:{t:79,c:"Clear (seasonal snapshot)",hi:[81,82,79],lo:[49,50,48]}}];
+const WMO={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Heavy showers",85:"Snow showers",86:"Snow showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
+function climCard(t,live,cur,hi,lo,desc){return '<div class="card"><h3>'+t.k+' · '+t.elev+' '+(live?'<span class="t live right">live · open-meteo</span>':'<span class="t e right">snapshot · offline</span>')+'</h3><div class="stat"><div class="v">'+Math.round(cur)+'°F</div><div class="d">'+desc+'</div></div><table class="dt" style="margin-top:8px"><tbody>'+["Today","Tomorrow","Day 3"].map((d2,i)=>'<tr><td>'+d2+'</td><td class="num"><b>'+Math.round(hi[i])+'°</b> / '+Math.round(lo[i])+'°</td><td style="font-size:11.5px;color:var(--muted)">'+(i===0?("pour window "+(hi[i]>=50?"OPEN ✓":"CHECK ⚠")):"")+'</td></tr>').join("")+'</tbody></table></div>';}
+function renderClim(rs){$("#climCards").innerHTML=TOWNS.map((t,i)=>{const r=rs&&rs[i];
+ if(r)return climCard(t,true,r.current.temperature_2m,r.daily.temperature_2m_max,r.daily.temperature_2m_min,(WMO[r.current.weather_code]||"—")+" · wind "+Math.round(r.current.wind_speed_10m)+" mph");
+ return climCard(t,false,t.snap.t,t.snap.hi,t.snap.lo,t.snap.c);}).join("");}
+function setTop(t,temp,code,live){$("#"+t.tEl).textContent=Math.round(temp)+"°F";
+ $("#"+t.cEl).textContent=" · "+((WMO[code]||"").toLowerCase()||"—");$("#"+t.dEl).classList.toggle("snap",!live);}
+(async function(){TOWNS.forEach(t=>setTop(t,t.snap.t,0,false));renderClim(null);
+ try{const u="https://api.open-meteo.com/v1/forecast?latitude="+TOWNS[0].lat+","+TOWNS[1].lat+"&longitude="+TOWNS[0].lon+","+TOWNS[1].lon+"&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=America%2FDenver&temperature_unit=fahrenheit&wind_speed_unit=mph";
+ const res=await fetch(u);if(!res.ok)throw 0;
+ let j=await res.json();if(!Array.isArray(j))j=[j];
+ if(j.length===2){j.forEach((r,i)=>setTop(TOWNS[i],r.current.temperature_2m,r.current.weather_code,true));renderClim(j);}}catch(e){}})();
+$("#cdDays").textContent=Math.max(0,Math.ceil((new Date(2026,10,13)-new Date())/864e5));
+
+$("#pagefoot").innerHTML='<b>MEXAMER Partners · Mountain Market Intelligence · prototype v0.2 · Private &amp; Confidential.</b><br><span class="t m">measured</span> real, sourced data — Estin Report Jun-26 snapshot · Summit Colorado Realty (Vail, Feb-26) · Vail Resorts IR (Dec-10-25) · Aspen One · Aspen Journalism · Aspen Times (419 Willoughby Way) · McSwain Builders · FMP feeds (MTN, lumber). &nbsp;<span class="t r">reported</span> headline-verified. &nbsp;<span class="t e">estimate</span> range pending MLS/PDF ingestion. &nbsp;<span class="t demo">demo</span> operational &amp; fund placeholders — no real partner data. Underwriting is a screening model, not investment advice.';
+</script>
+</body>
+</html>
