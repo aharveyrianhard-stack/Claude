@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MEXAMER Partners</title>
+<style>
+  html,body{margin:0;background:#f4f0e6;color:#5a5546;font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  #boot{max-width:520px;margin:18vh auto;padding:0 24px;text-align:center}
+  #boot h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:22px;color:#1d5138;font-weight:600;margin:0 0 6px}
+  #boot p{font-size:13px;color:#8b8574;margin:0}
+  .bar{height:3px;background:#e4ddcc;border-radius:2px;margin:18px auto 0;max-width:220px;overflow:hidden}
+  .bar i{display:block;height:100%;width:40%;background:#1d5138;animation:sl 1.1s ease-in-out infinite}
+  @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+</style>
+</head>
+<body>
+<div id="boot">
+  <h1>MEXAMER Partners</h1>
+  <p>Loading mountain market intelligence…</p>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+(function(){
+  var BASE='https://raw.githubusercontent.com/aharveyrianhard-stack/Claude/main/mexamer/';
+  var bust='?v='+Date.now();
+  function fail(msg){
+    document.getElementById('boot').innerHTML='<h1>MEXAMER Partners</h1><p>'+msg+'</p>'+
+      '<p style="margin-top:14px"><a href="https://htmlpreview.github.io/?https://github.com/aharveyrianhard-stack/Claude/blob/main/mexamer/index.html" style="color:#8a6d2f">Open the core dashboard instead →</a></p>';
+  }
+  fetch(BASE+'index.html'+bust).then(function(r){
+    if(!r.ok) throw new Error('core '+r.status); return r.text();
+  }).then(function(html){
+    return fetch(BASE+'extras.js'+bust).then(function(r){
+      return r.ok ? r.text() : '';
+    }).then(function(code){
+      document.open(); document.write(html); document.close();
+      if(code){ setTimeout(function(){ try{ (new Function(code))(); }catch(e){ console.error('extras',e); } }, 60); }
+    });
+  }).catch(function(e){ fail('Could not load: '+e.message); });
+})();
+</script>
+</body>
+</html>
